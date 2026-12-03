@@ -414,7 +414,7 @@ function updateVehicle(dt){
   physicsChassis.setLinvel({x:v.x,y:v.y,z:0},true);
   dist+=260;
   trees.forEach(t=>t.position.z+=260);buildings.forEach(b=>b.position.z+=260);worldDecor.forEach(o=>o.position.z+=260);traffic.forEach(t=>t.position.z+=260);
-  roadPhysicsFeatures.forEach(f=>{f.group.position.z+=260;f.z+=260;if(f.collider)f.collider.setTranslation({x:0,y:f.kind==='speedbreaker'?.065:.018,z:f.z})});
+  roadPhysicsFeatures.forEach(f=>{f.group.position.z+=260;f.z+=260;if(f.z>130){f.group.position.z-=520;f.z-=520}if(f.collider)f.collider.setTranslation({x:0,y:f.kind==='speedbreaker'?.065:.018,z:f.z})});
  }
  document.getElementById('speed').innerHTML=Math.round(speed*3.6)+' <span style="font-size:12px">KM/H</span>';
  document.getElementById('distance').textContent=(dist/1000).toFixed(2)+' KM';
