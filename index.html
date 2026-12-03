@@ -52,10 +52,10 @@ for(let side of [-1,1])for(let i=0;i<15;i++){const f=new THREE.Mesh(new THREE.Pl
 // Lightweight AI traffic: simple Indian-road vehicles in both visible lanes
 const traffic=[];
 function makeTrafficCar(x,z,color){
- const g=new THREE.Group(), paint=mat(color,.48), win=new THREE.MeshStandardMaterial({color:0x203644,roughness:.3});
+ const g=new THREE.Group(), paint=mat(color,.48), win=new THREE.MeshStandardMaterial({color:0x203644,roughness:.3}), tire=mat(0x151719);
  const base=new THREE.Mesh(new THREE.BoxGeometry(1.8,.62,3.5),paint);base.position.y=.78;base.castShadow=true;g.add(base);
  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.48,.68,1.75),win);cabin.position.set(0,1.36,-.15);cabin.castShadow=true;g.add(cabin);
- for(const wx of [-.94,.94])for(const wz of [-1.08,1.08]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.2,12),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(wx,.38,wz);g.add(wheel)}
+ for(const wx of [-.94,.94])for(const wz of [-1.08,1.08]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.2,12),tire);wheel.rotation.z=Math.PI/2;wheel.position.set(wx,.38,wz);g.add(wheel)}
  g.position.set(x,0,z);scene.add(g);traffic.push(g);return g;
 }
 makeTrafficCar(-2.65,-72,0xc6c7c2);makeTrafficCar(2.65,-148,0x286a9b);makeTrafficCar(-2.65,-235,0x9a352d);
